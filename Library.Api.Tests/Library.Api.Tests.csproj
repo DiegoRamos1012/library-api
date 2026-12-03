@@ -28,6 +28,7 @@
 
   <ItemGroup>
     <Folder Include="Modules\Auth\Service\" />
+    <Folder Include="Modules\Book\" />
   </ItemGroup>
 
 </Project>
