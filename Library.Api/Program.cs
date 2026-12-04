@@ -1,4 +1,5 @@
 using System.Text;
+using Library.Api.Common.Utils;
 using Library.Api.Config.Security;
 using Library.Api.Data;
 using Library.Api.Data.Seed;
@@ -16,6 +17,13 @@ var jwtOptions = builder.Configuration
     .Get<JwtOptions>()!;
 
 // Configuração da API
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters
+            .Add(new OptionalJsonConverterFactory());
+    });
+
 builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(JwtOptions.SectionName));
 
 // Registro de serviços

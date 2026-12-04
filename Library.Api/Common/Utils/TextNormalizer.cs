@@ -29,4 +29,16 @@ public static class TextNormalizer
         return value.Trim().ToLowerInvariant();
     }
 
+    public static string NormalizeRequiredText(string value)
+    {
+        return value.Trim();
+    }
+    
+    public static string? NormalizeOptionalText(string? value)
+    {
+        return string.IsNullOrWhiteSpace(value)
+            ? null
+            : value.Trim();
+    }
+
 }
