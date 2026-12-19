@@ -1,4 +1,6 @@
-﻿public enum BookCategory
+﻿namespace Library.Api.Modules.Books.Domain.Enums;
+
+public enum BookCategory
 {
     Fiction,
     Fantasy,

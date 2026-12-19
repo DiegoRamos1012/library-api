@@ -1,6 +1,7 @@
 ﻿using Library.Api.Common.Utils;
+using Library.Api.Modules.Books.Domain.Enums;
 
-namespace Library.Api.Modules.Book.Dtos;
+namespace Library.Api.Modules.Books.Dtos;
 
 public record UpdateBookRequest
 {

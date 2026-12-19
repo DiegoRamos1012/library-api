@@ -1,4 +1,4 @@
-﻿using Library.Api.Modules.Book.Domain;
+﻿using Library.Api.Modules.Books.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

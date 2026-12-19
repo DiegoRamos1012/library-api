@@ -1,8 +1,9 @@
 ﻿using Library.Api.Common;
 using Library.Api.Common.Exceptions;
 using Library.Api.Common.Utils;
+using Library.Api.Modules.Books.Domain.Enums;
 
-namespace Library.Api.Modules.Book.Domain;
+namespace Library.Api.Modules.Books.Domain;
 
 public class Book : BaseEntity
 {
@@ -106,14 +107,13 @@ public class Book : BaseEntity
         if (isbn.IsSpecified)
             Isbn = TextNormalizer.NormalizeOptionalText(isbn.Value);
 
-        if (category.IsSpecified)
-        {
-            if (category.Value is null ||
-                !Enum.IsDefined(category.Value.Value))
-                throw new DomainException("Category is invalid");
+        if (!category.IsSpecified) return;
+        
+        if (category.Value is null ||
+            !Enum.IsDefined(category.Value.Value))
+            throw new DomainException("Category is invalid");
 
-            Category = category.Value.Value;
-        }
+        Category = category.Value.Value;
     }
     
     public void ChangeTotalCopies(int totalCopies)
