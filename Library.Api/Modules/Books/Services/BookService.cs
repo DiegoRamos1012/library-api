@@ -1,6 +1,8 @@
-﻿namespace Library.Api.Modules.Books.Services;
+﻿using Library.Api.Modules.Books.Repositories;
 
-public class BookService()
+namespace Library.Api.Modules.Books.Services;
+
+public class BookService(IBookRepository bookRepository)
 {
     
 }

@@ -4,5 +4,13 @@ namespace Library.Api.Modules.Books.Repositories;
 
 public interface IBookRepository
 {
-    Task<Book?> GetByIdAsync(Guid id);
+    Task<Book?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
+
+    Task<Book?> GetByIsbnAsync(string isbn, CancellationToken cancellationToken);
+
+    Task<List<Book>> GetAllAsync(int page, int pageSize, CancellationToken cancellationToken);
+
+    Task AddAsync(Book book, CancellationToken cancellationToken);
+
+    Task SaveChangesAsync();
 }

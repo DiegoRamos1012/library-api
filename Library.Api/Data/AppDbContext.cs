@@ -1,4 +1,5 @@
 ﻿using Library.Api.Common;
+using Library.Api.Modules.Books.Domain;
 using Library.Api.Modules.Users.Domain;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +11,7 @@ public class AppDbContext(
 ) : DbContext(options)
 {
     public DbSet<User> Users => Set<User>();
+    public DbSet<Book> Books => Set<Book>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
