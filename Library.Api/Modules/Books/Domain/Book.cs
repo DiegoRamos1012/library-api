@@ -66,7 +66,7 @@ public class Book : BaseEntity
             TextNormalizer.NormalizeRequiredText(author),
             TextNormalizer.NormalizeOptionalText(publisher),
             TextNormalizer.NormalizeOptionalText(description),
-            TextNormalizer.NormalizeOptionalText(isbn), 
+            TextNormalizer.NormalizeIsbn(isbn), 
             category,
             totalCopies);
     }

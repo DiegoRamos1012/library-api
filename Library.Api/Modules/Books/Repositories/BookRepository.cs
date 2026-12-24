@@ -11,6 +11,11 @@ public class BookRepository(AppDbContext ctx) : IBookRepository
         return await ctx.Books.FirstOrDefaultAsync(b => b.Id == id, cancellationToken: cancellationToken);
     }
 
+    public async Task<bool> ExistsByIsbnAsync(string isbn, CancellationToken cancellationToken)
+    {
+        return await ctx.Books.AnyAsync(b => b.Isbn == isbn, cancellationToken);
+    }
+
     public async Task<Book?> GetByIsbnAsync(string isbn, CancellationToken cancellationToken)
     {
         return await ctx.Books.FirstOrDefaultAsync(b => b.Isbn == isbn, cancellationToken);

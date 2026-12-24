@@ -28,6 +28,13 @@ public static class TextNormalizer
     {
         return value.Trim().ToLowerInvariant();
     }
+    
+    public static string? NormalizeIsbn(string? value)
+    {
+        return string.IsNullOrWhiteSpace(value)
+            ? null
+            : value.Replace("-", "").Replace(" ", "").ToUpperInvariant();
+    }
 
     public static string NormalizeRequiredText(string value)
     {
