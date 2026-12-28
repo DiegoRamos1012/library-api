@@ -1,7 +1,7 @@
 ﻿using Library.Api.Common;
 using Library.Api.Common.Exceptions;
 using Library.Api.Common.Utils;
-using Library.Api.Modules.Books.Domain.Enums;
+using Library.Api.Modules.Books.Domain.Enum;
 
 namespace Library.Api.Modules.Books.Domain;
 
@@ -53,7 +53,7 @@ public class Book : BaseEntity
         if (string.IsNullOrWhiteSpace(author))
             throw new DomainException("Author is required");
 
-        if (!Enum.IsDefined(category))
+        if (!System.Enum.IsDefined(category))
             throw new DomainException("Category is required");
 
         if (totalCopies < 0)
@@ -108,12 +108,13 @@ public class Book : BaseEntity
             Isbn = TextNormalizer.NormalizeIsbn(isbn.Value);
 
         if (!category.IsSpecified) return;
-        
-        if (category.Value is null ||
-            !Enum.IsDefined(category.Value.Value))
+
+        var categoryValue = category.Value;
+        if (categoryValue is null ||
+            !System.Enum.IsDefined(categoryValue.Value))
             throw new DomainException("Category is invalid");
 
-        Category = category.Value.Value;
+        Category = categoryValue.Value;
     }
     
     public void ChangeTotalCopies(int totalCopies)

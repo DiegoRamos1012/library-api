@@ -1,5 +1,5 @@
 ﻿using Library.Api.Common.Utils;
-using Library.Api.Modules.Books.Domain.Enums;
+using Library.Api.Modules.Books.Domain.Enum;
 
 namespace Library.Api.Modules.Books.Dtos;
 

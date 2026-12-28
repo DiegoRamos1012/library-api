@@ -1,4 +1,4 @@
-﻿namespace Library.Api.Modules.Books.Domain.Enums;
+﻿namespace Library.Api.Modules.Books.Domain.Enum;
 
 public enum BookCategory
 {
