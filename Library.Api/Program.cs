@@ -5,6 +5,7 @@ using Library.Api.Data;
 using Library.Api.Data.Seed;
 using Library.Api.Modules.Auth.Services;
 using Library.Api.Modules.Books.Repositories;
+using Library.Api.Modules.Books.Services;
 using Library.Api.Modules.Users.Repositories;
 using Library.Api.Modules.Users.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -34,6 +35,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<BookService>();
 builder.Services.AddScoped<AuthService>();
 
 builder.Services.AddControllers();

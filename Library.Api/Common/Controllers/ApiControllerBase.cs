@@ -13,13 +13,16 @@ public abstract class ApiControllerBase : ControllerBase
         var statusCode = error.Code switch
         {
             "USER_NOT_FOUND" => StatusCodes.Status404NotFound,
+            "BOOK_NOT_FOUND" => StatusCodes.Status404NotFound,
 
             "USER_EMAIL_ALREADY_EXISTS" or "USER_ALREADY_DEACTIVATED"
                 or "USER_ALREADY_ACTIVATED" or "USER_DEACTIVATED"
+                or "BOOK_ISBN_ALREADY_EXISTS"
                 => StatusCodes.Status409Conflict,
 
             "USER_INVALID_INPUT" or "USER_SAME_PASSWORD"
                 or "USER_INVALID_CURRENT_PASSWORD"
+                or "BOOK_INVALID_INPUT"
                 => StatusCodes.Status400BadRequest,
 
             "AUTH_INVALID_CREDENTIALS" => StatusCodes.Status401Unauthorized,
