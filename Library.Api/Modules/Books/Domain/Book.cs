@@ -105,7 +105,7 @@ public class Book : BaseEntity
             Description = TextNormalizer.NormalizeOptionalText(description.Value);
 
         if (isbn.IsSpecified)
-            Isbn = TextNormalizer.NormalizeOptionalText(isbn.Value);
+            Isbn = TextNormalizer.NormalizeIsbn(isbn.Value);
 
         if (!category.IsSpecified) return;
         

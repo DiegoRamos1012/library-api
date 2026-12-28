@@ -137,6 +137,4 @@ public class UserService (IUserRepository userRepository, PasswordHasher passwor
 
         return Result<User>.Success(fetchedUser);
     }
-    
-    
 }

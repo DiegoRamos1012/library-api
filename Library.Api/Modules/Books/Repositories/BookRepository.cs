@@ -21,8 +21,7 @@ public class BookRepository(AppDbContext ctx) : IBookRepository
         return await ctx.Books.FirstOrDefaultAsync(b => b.Isbn == isbn, cancellationToken);
     }
 
-    public async Task<List<Book>> GetAllAsync(
-        int page,
+    public async Task<IReadOnlyList<Book>> GetAllAsync(int page,
         int pageSize,
         CancellationToken cancellationToken = default)
     {

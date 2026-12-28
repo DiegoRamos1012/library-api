@@ -10,7 +10,7 @@ public interface IBookRepository
 
     Task<Book?> GetByIsbnAsync(string isbn, CancellationToken cancellationToken);
 
-    Task<List<Book>> GetAllAsync(int page, int pageSize, CancellationToken cancellationToken);
+    Task<IReadOnlyList<Book>> GetAllAsync(int page, int pageSize, CancellationToken cancellationToken = default);
 
     Task AddAsync(Book book, CancellationToken cancellationToken);
 
