@@ -17,7 +17,7 @@ public abstract class ApiControllerBase : ControllerBase
 
             "USER_EMAIL_ALREADY_EXISTS" or "USER_ALREADY_DEACTIVATED"
                 or "USER_ALREADY_ACTIVATED" or "USER_DEACTIVATED"
-                or "BOOK_ISBN_ALREADY_EXISTS"
+                or "BOOK_ISBN_ALREADY_EXISTS" or "BOOK_CONCURRENCY_CONFLICT"
                 => StatusCodes.Status409Conflict,
 
             "USER_INVALID_INPUT" or "USER_SAME_PASSWORD"

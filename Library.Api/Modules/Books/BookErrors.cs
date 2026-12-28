@@ -9,4 +9,7 @@ public static class BookErrors
     
     public static readonly ResultError NotFound =
         new("BOOK_NOT_FOUND", "Book not found");
+
+    public static readonly ResultError ConcurrencyConflict =
+        new("BOOK_CONCURRENCY_CONFLICT", "Book was modified by another operation");
 }

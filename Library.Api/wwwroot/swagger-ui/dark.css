@@ -1,0 +1,47 @@
+html,
+body,
+.swagger-ui {
+    background: #0b1120;
+    color: #e2e8f0;
+}
+
+.swagger-ui .topbar,
+.swagger-ui .scheme-container,
+.swagger-ui .opblock .opblock-section-header,
+.swagger-ui section.models {
+    background: #111827;
+}
+
+.swagger-ui .info,
+.swagger-ui .info .title,
+.swagger-ui .opblock-tag,
+.swagger-ui .opblock-description-wrapper p,
+.swagger-ui .response-col_description,
+.swagger-ui table thead tr th,
+.swagger-ui table thead tr td,
+.swagger-ui label,
+.swagger-ui .parameter__name,
+.swagger-ui .parameter__type,
+.swagger-ui .model-title {
+    color: #e2e8f0;
+}
+
+.swagger-ui .opblock,
+.swagger-ui .model-box,
+.swagger-ui .responses-wrapper,
+.swagger-ui .dialog-ux .modal-ux {
+    background: #111827;
+    border-color: #334155;
+}
+
+.swagger-ui input,
+.swagger-ui textarea,
+.swagger-ui select {
+    background: #0b1120;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+.swagger-ui .btn {
+    color: #e2e8f0;
+}

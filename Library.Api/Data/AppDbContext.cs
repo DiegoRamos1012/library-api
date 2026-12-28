@@ -36,6 +36,10 @@ public class AppDbContext(
 
                 case EntityState.Modified:
                     entry.Property(e => e.UpdatedAt).CurrentValue = now.UtcDateTime;
+
+                    if (entry.Entity is Book book)
+                        book.IncrementVersion();
+
                     break;
 
                 case EntityState.Detached:

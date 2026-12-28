@@ -10,6 +10,7 @@ using Library.Api.Modules.Users.Repositories;
 using Library.Api.Modules.Users.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -39,6 +40,20 @@ builder.Services.AddScoped<BookService>();
 builder.Services.AddScoped<AuthService>();
 
 builder.Services.AddControllers();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Library API", Version = "v1" });
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT"
+    });
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+    });
+});
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<PasswordHasher>();
@@ -75,6 +90,23 @@ using (var scope = app.Services.CreateScope()) // CreateScope abre um escopo man
 }
 
 // Configuração de pipeline e ativação
+if (app.Environment.IsDevelopment())
+{
+    app.UseStaticFiles();
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Library API v1");
+        options.InjectStylesheet("/swagger-ui/dark.css");
+    });
+
+    app.Lifetime.ApplicationStarted.Register(() =>
+    {
+        foreach (var address in app.Urls)
+            app.Logger.LogInformation("Swagger UI: {SwaggerUrl}", $"{address.TrimEnd('/')}/swagger");
+    });
+}
+
 app.UseAuthentication(); // Descobre o usuário
 app.UseAuthorization(); // Decide o que o usuário pode fazer
 app.MapControllers(); // Acesso aos controllers

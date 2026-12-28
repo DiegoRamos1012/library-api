@@ -4,6 +4,7 @@ using Library.Api.Common.Utils;
 using Library.Api.Modules.Books.Domain;
 using Library.Api.Modules.Books.Dtos;
 using Library.Api.Modules.Books.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace Library.Api.Modules.Books.Services;
 
@@ -108,7 +109,14 @@ public class BookService(IBookRepository bookRepository)
             return Result<Book>.Failure("BOOK_INVALID_INPUT", ex.Message);
         }
 
-        await bookRepository.SaveChangesAsync();
+        try
+        {
+            await bookRepository.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Result<Book>.Failure(BookErrors.ConcurrencyConflict);
+        }
 
         return Result<Book>.Success(fetchedBook);
     }
